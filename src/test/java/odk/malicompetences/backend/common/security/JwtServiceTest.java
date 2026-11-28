@@ -1,7 +1,7 @@
 package odk.malicompetences.backend.common.security;
 
-import odk.malicompetences.backend.utilisateur.Role;
-import odk.malicompetences.backend.utilisateur.Utilisateur;
+import odk.malicompetences.backend.utilisateur.entity.Role;
+import odk.malicompetences.backend.utilisateur.entity.Utilisateur;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.env.MockEnvironment;
 

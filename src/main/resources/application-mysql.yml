@@ -1,8 +1,9 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/malicompetences?createDatabaseIfNotExist=true
-    username: root
-    password: root
+    # DB_URL complète, sinon construite depuis DB_HOST, DB_PORT, DB_NAME (fichier .env ou environnement).
+    url: ${DB_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:malicompetences}?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

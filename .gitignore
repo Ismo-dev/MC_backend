@@ -34,3 +34,33 @@ build/
 .vscode/
 
 .jwt-dev-secret
+
+### Fichiers temporaires du compilateur ###
+javac.*.args
+
+# Secrets locaux (clé notif.ml NTF_CLE…)
+.env
+
+### Sécurité : secrets et données locales ###
+# Variables d'environnement (mots de passe BD, JWT_SECRET, SUPER_ADMIN_*, NTF_CLE…)
+.env.*
+!.env.example
+# Configuration locale qui peut contenir des mots de passe
+application-local.yml
+application-local.yaml
+application-local.properties
+# Clés et certificats (HTTPS, signature)
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+# Fichiers déposés par les utilisateurs (pièces justificatives, portfolio)
+uploads/
+# Journaux et sauvegardes de base (données personnelles)
+*.log
+logs/
+*.sql.gz
+*.dump

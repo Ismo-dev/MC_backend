@@ -2,7 +2,7 @@ package odk.malicompetences.backend.common.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
-import odk.malicompetences.backend.utilisateur.Utilisateur;
+import odk.malicompetences.backend.utilisateur.entity.Utilisateur;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -77,10 +77,10 @@ public class JwtService {
         }
     }
 
-    private odk.malicompetences.backend.utilisateur.RoleEffectif roleEffectif;
+    private odk.malicompetences.backend.utilisateur.service.RoleEffectif roleEffectif;
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
-    void setRoleEffectif(odk.malicompetences.backend.utilisateur.RoleEffectif roleEffectif) {
+    void setRoleEffectif(odk.malicompetences.backend.utilisateur.service.RoleEffectif roleEffectif) {
         this.roleEffectif = roleEffectif;
     }
 

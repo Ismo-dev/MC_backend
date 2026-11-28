@@ -179,12 +179,17 @@ Compétence déclarée par un citoyen, avec niveau et état de validation.
 | `citoyen_id` | `char(36)` | → citoyen.id |
 | `competence_id` | `char(36)` | → competence.id |
 | `niveau` | `varchar(30)` | — |
-| `etat` | `varchar(30)` | — |
+| `etat` | `varchar(30)` | NON_VERIFIEE · EN_COURS · TESTEE · VALIDEE · REJETEE · A_REVALIDER (v2.0 §4.2) |
 | `date_declaration` | `datetime` | — |
 | `parcours` | `varchar(20)` | NULL |
 | `niveau_valide` | `varchar(30)` | NULL |
 | `validee_le` | `datetime` | NULL |
-| `valide_jusqu_au` | `date` | NULL |
+| `valide_jusqu_au` | `date` | NULL · au-delà : passage automatique en A_REVALIDER |
+| `pratique_actuelle` | `tinyint(1)` | NULL · le citoyen exerce-t-il cette compétence aujourd'hui ? |
+
+Transitions autorisées (toute autre est refusée, voir `CycleCompetence`) : NON_VERIFIEE → EN_COURS ;
+EN_COURS → TESTEE / VALIDEE / REJETEE ; TESTEE → EN_COURS / VALIDEE / REJETEE / A_REVALIDER ;
+VALIDEE → REJETEE / A_REVALIDER ; REJETEE → EN_COURS / VALIDEE ; A_REVALIDER → EN_COURS.
 
 ## code_verification
 

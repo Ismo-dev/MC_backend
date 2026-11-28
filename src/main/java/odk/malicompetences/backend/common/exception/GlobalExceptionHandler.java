@@ -71,9 +71,9 @@ public class GlobalExceptionHandler {
     }
 
     /** Connexion refusée : aucun contact vérifié. Le code permet au client d'ouvrir l'écran de vérification. */
-    @ExceptionHandler(odk.malicompetences.backend.auth.CompteNonVerifieException.class)
+    @ExceptionHandler(odk.malicompetences.backend.auth.service.CompteNonVerifieException.class)
     public ResponseEntity<ApiError> handleCompteNonVerifie(
-            odk.malicompetences.backend.auth.CompteNonVerifieException exception,
+            odk.malicompetences.backend.auth.service.CompteNonVerifieException exception,
             HttpServletRequest request
     ) {
         ApiError error = new ApiError(LocalDateTime.now(), HttpStatus.FORBIDDEN.value(),

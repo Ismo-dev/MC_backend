@@ -1,5 +1,5 @@
 # Profil de production : à activer avec  --spring.profiles.active=prod,mysql
-# JWT_SECRET et SUPER_ADMIN_PASSWORD deviennent obligatoires.
+# JWT_SECRET, SUPER_ADMIN_PASSWORD, DB_USERNAME et DB_PASSWORD deviennent obligatoires (root/root refusé).
 springdoc:
   api-docs:
     enabled: false

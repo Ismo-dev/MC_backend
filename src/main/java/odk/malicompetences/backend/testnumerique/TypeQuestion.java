@@ -1,8 +1,0 @@
-package odk.malicompetences.backend.testnumerique;
-
-public enum TypeQuestion {
-    CHOIX_UNIQUE,
-    CHOIX_MULTIPLE,
-    VRAI_FAUX,
-    TEXTE_LIBRE
-}

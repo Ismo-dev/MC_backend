@@ -97,10 +97,17 @@ public class SecurityConfig {
                                 "/api/v1/secteurs-activite",
                                 "/api/v1/secteurs-activite/**",
                                 "/api/v1/metiers",
-                                "/api/v1/metiers/**"
+                                "/api/v1/metiers/**",
+                                // Référentiel DOME : consultation libre (portail public, v2.0 §1).
+                                "/api/v1/dome/**",
+                                // Statistiques macro du portail public, masquées sous 5 personnes (v2.0 §4.6).
+                                "/api/v1/public/statistiques/**"
                         ).permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/api/v1/territoires/detection").permitAll()
+
+                        // URL signées temporaires (v2.0 §5) : la signature vaut autorisation, sans session.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/medias-signes/**", "/api/v1/documents-signes/**").permitAll()
 
                         .requestMatchers(
                                 HttpMethod.GET,

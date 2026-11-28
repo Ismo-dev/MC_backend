@@ -2,6 +2,11 @@ spring:
   application:
     name: malicompetences-backend
 
+  # Secrets locaux (ex. NTF_CLE, clé de l'API notif.ml) lus depuis le fichier .env du dossier de lancement, s'il
+  # existe. Les variables d'environnement du système restent prioritaires. Ne jamais versionner .env.
+  config:
+    import: optional:file:.env[.properties]
+
   profiles:
     default: ${DB_PROFILE:mysql}   # mysql par défaut ; DB_PROFILE=maria pour MariaDB
 
@@ -24,6 +29,11 @@ app:
     allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*}
   media:
     storage-directory: ${MEDIA_STORAGE_DIRECTORY:uploads/portfolio}
+    # Images compressées côté mobile (v2.0 §5 : WebP < 300 Ko) : au-delà, l'envoi est refusé.
+    image-max-ko: ${MEDIA_IMAGE_MAX_KO:300}
+    # Justificatifs servis uniquement par URL signées temporaires (v2.0 §5). Clé obligatoire en production.
+    signature-secret: ${MEDIA_SIGNATURE_SECRET:}
+    lien-validite-minutes: ${MEDIA_LIEN_VALIDITE_MINUTES:10}
   security:
     jwt:
       secret: ${JWT_SECRET:}
@@ -31,8 +41,6 @@ app:
       expiration: ${JWT_EXPIRATION:3600000}
       refresh-expiration-days: ${JWT_REFRESH_EXPIRATION_DAYS:30}
   otp:
-    # Simulation : le code est affiché dans la console du serveur (remplacer par une passerelle SMS/email).
-    sender: ${OTP_SENDER:log}
     validite-minutes: ${OTP_VALIDITE_MINUTES:10}
     max-tentatives: ${OTP_MAX_TENTATIVES:5}
   localisation:
@@ -40,6 +48,44 @@ app:
     delai-apres-refus-jours: ${LOCALISATION_DELAI_APRES_REFUS_JOURS:30}
     expiration-suggestion-jours: ${LOCALISATION_EXPIRATION_SUGGESTION_JOURS:30}
     distance-max-km: ${LOCALISATION_DISTANCE_MAX_KM:60}
+  messagerie:
+    # Messagerie découplée (v2.0 §4.1). Canaux : whatsapp | sms | email | log (console, développement) | aucun.
+    # En production, « log » est refusé.
+    canal-telephone: ${MESSAGERIE_CANAL_TELEPHONE:log}
+    canal-telephone-secours: ${MESSAGERIE_CANAL_TELEPHONE_SECOURS:}
+    canal-email: ${MESSAGERIE_CANAL_EMAIL:log}
+    # Anti-ban : débit maximal, pause entre deux envois, fréquence de passage de l'envoi asynchrone.
+    debit-max-par-minute: ${MESSAGERIE_DEBIT_MAX_PAR_MINUTE:20}
+    intervalle-ms: ${MESSAGERIE_INTERVALLE_MS:1500}
+    frequence-ms: ${MESSAGERIE_FREQUENCE_MS:2000}
+    max-tentatives: ${MESSAGERIE_MAX_TENTATIVES:5}
+    # Connecteur HTTP générique : POST JSON ; {{destinataire}} et {{message}} sont remplacés dans « corps ».
+    # Passerelle par défaut : notif.ml (https://notif.ml), clé NTF_CLE. Chaque valeur reste surchargeable.
+    whatsapp:
+      url: ${WHATSAPP_URL:https://api.notif.ml/api/send}
+      entete-auth: ${WHATSAPP_ENTETE_AUTH:X-API-Key}
+      jeton: ${WHATSAPP_JETON:${NTF_CLE:}}
+      corps: '${WHATSAPP_CORPS:{"to":"{{destinataire}}","channel":"whatsapp","message":"{{message}}","sensitive":true}}'
+    sms:
+      url: ${SMS_URL:https://api.notif.ml/api/send}
+      entete-auth: ${SMS_ENTETE_AUTH:X-API-Key}
+      jeton: ${SMS_JETON:${NTF_CLE:}}
+      corps: '${SMS_CORPS:{"to":"{{destinataire}}","channel":"sms","message":"{{message}}","sensitive":true}}'
+    email:
+      url: ${EMAIL_URL:https://api.notif.ml/api/send}
+      entete-auth: ${EMAIL_ENTETE_AUTH:X-API-Key}
+      jeton: ${EMAIL_JETON:${NTF_CLE:}}
+      corps: '${EMAIL_CORPS:{"to":"{{destinataire}}","channel":"email","subject":"MaliCompétences","message":"{{message}}","sensitive":true}}'
+  opportunites:
+    # Archivage automatique des annonces expirées (v2.0 §4.6), chaque nuit.
+    archivage-cron: ${OPPORTUNITES_ARCHIVAGE_CRON:0 15 1 * * *}
+  competences:
+    # Passage quotidien en A_REVALIDER des validations échues (cahier des charges v2.0, §4.2).
+    revalidation-cron: ${COMPETENCES_REVALIDATION_CRON:0 30 2 * * *}
+  tests:
+    # QCM chronométrés (v2.0 §4.3) : délai après un échec, marge de transmission après l'échéance.
+    delai-nouvelle-tentative-heures: ${TESTS_DELAI_NOUVELLE_TENTATIVE_HEURES:24}
+    marge-transmission-secondes: ${TESTS_MARGE_TRANSMISSION_SECONDES:30}
   mise-en-relation:
     delai-apres-refus-jours: ${MISE_EN_RELATION_DELAI_APRES_REFUS_JOURS:30}
   institution:

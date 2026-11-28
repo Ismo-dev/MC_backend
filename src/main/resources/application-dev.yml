@@ -3,3 +3,6 @@
 spring:
   flyway:
     locations: classpath:db/migration,classpath:db/dev-data
+    # Les données de démonstration (V100) passent avant les migrations ajoutées ensuite (V16, V17…) :
+    # sans cela, une base de développement existante refuserait toute nouvelle migration.
+    out-of-order: true
